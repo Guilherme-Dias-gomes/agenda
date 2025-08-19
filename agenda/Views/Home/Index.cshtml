@@ -1,0 +1,39 @@
+﻿@model IEnumerable<AgendaModel>
+
+
+
+<div class="py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <form method="get" asp-action="Index" asp-controller="Home" class="d-flex justify-content-center">
+                <input name="pesquisar" class="form-control w-50 mx-2" style="border:1px solid black"/>
+                <button type="submit" class="btn btn-primary w-10">Pesquisar</button>
+            </form>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3m g-0">
+            @if (Model != null)
+            {
+                @if (Model.Count() > 0)
+                {
+                    @foreach (var agenda in Model)
+                    {
+                        <div class="card mx-3 my-3 p-2" style="width: 12rem">
+                            <div class="card-body">
+                                <h5 class="card-title">@agenda.Nome</h5>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">Apelido: @agenda.Apelido</li>
+                                <li class="list-group-item">CPF: @agenda.Cpf</li>
+                                <li class="list-group-item">Telefone: @agenda.Telefone</li>
+                                <li class="list-group-item">Email: @agenda.Email</li>
+                            </ul>
+                        </div>
+                    }
+                }
+            }
+        </div>
+
+    </div>
+</div>
